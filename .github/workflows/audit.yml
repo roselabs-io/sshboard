@@ -1,0 +1,31 @@
+# Dependency audit: `just audit` (govulncheck) on every pull request and weekly.
+# Needs the network for the vulnerability database; it is not part of ci.yml.
+
+name: Audit
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: extractions/setup-just@v2
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+
+      - name: just audit
+        run: just audit

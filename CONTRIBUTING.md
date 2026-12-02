@@ -5,3 +5,11 @@ Rose Labs maintains this tool for its own use. You are welcome to fork it and ch
 Pull requests are not accepted and are closed without review.
 
 Bug reports are welcome as issues. They are read; a fix is not promised.
+
+## Local checks
+
+| Command | Runs |
+|---|---|
+| `go vet ./...` | static checks |
+| `go test ./...` | the tests |
+| `just audit` | `govulncheck ./...`; requires `go install golang.org/x/vuln/cmd/govulncheck@latest` |
