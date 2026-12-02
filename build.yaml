@@ -1,0 +1,6 @@
+checks:
+  recipes:
+    not_applicable:
+      up: the project has no local stack
+      down: the project has no local stack
+      logs: the project has no local stack
