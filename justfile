@@ -25,3 +25,13 @@ ff:
     git switch main
     git fetch origin main
     git merge --ff-only origin/main
+
+# sshboard has no local stack; `up`, `down` and `logs` start, stop and follow nothing.
+up:
+    @echo "up: sshboard has no local stack"
+
+down:
+    @echo "down: sshboard has no local stack"
+
+logs:
+    @echo "logs: sshboard has no local stack"
