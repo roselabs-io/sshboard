@@ -1,6 +1,6 @@
 # CI and release for the public repository. Published as .github/workflows/ci.yml.
 #
-# Push to main and pull requests: vet and format check, tests, browser tests,
+# Push to main or a queue/** branch, and pull requests: vet and format check, tests, browser tests,
 # and a build of the six release targets.
 # A tag matching v*: builds the six targets, writes checksums.txt and creates
 # a GitHub Release. The workflow uses GITHUB_TOKEN only.
@@ -9,7 +9,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'queue/**']
     tags: ['v*']
   pull_request:
 
