@@ -1,0 +1,41 @@
+name: Audit
+
+# Dependency audit: `just audit`, OSV-Scanner over the dependencies `go.mod` names, with `osv-scanner.toml`
+# for advisories that stay accepted (`dependencies-security-posture.md` of the org layer).
+#
+# The scan queries the advisory databases over the network, so it is not a step of `sshboard-ci.yml`, the
+# gate the dispatcher reads, and a red run here does not block a merge. A finding fails the job and is
+# triaged like a review finding: an upgrade that removes it, or an `[[IgnoredVulns]]` entry.
+#
+# It runs on a pull request that changes `go.mod`, `go.sum` or `osv-scanner.toml`, weekly on `main` and on
+# dispatch. The scan reads `go.mod`; `go.sum` triggers it because a checksum change accompanies a dependency
+# change. The recipe installs OSV-Scanner itself, at a pinned version checked against its SHA-256, so the job
+# needs no Go toolchain. Jobs run on GitHub-hosted `ubuntu-latest`: the repository is public and the
+# organization's self-hosted runner group does not serve it.
+
+on:
+  pull_request:
+    paths:
+      - 'go.mod'
+      - 'go.sum'
+      - 'osv-scanner.toml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install just
+        uses: extractions/setup-just@v4
+
+      - name: Audit
+        run: just audit

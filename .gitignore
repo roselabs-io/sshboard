@@ -12,6 +12,9 @@ coverage.*
 *.swp
 *.swo
 
+# Runtime data
+.data/
+
 # OS
 .DS_Store
 Thumbs.db

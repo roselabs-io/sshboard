@@ -20,6 +20,7 @@ Templates and static assets are embedded with `go:embed`; there is no JavaScript
 | `README.md`, `CHANGELOG.md`, `CLAUDE.md` | usage, release notes, contributor notes |
 | `.github/workflows/ci.yml` | `go vet` and `go build` for six targets, `go test` on linux/amd64 |
 | `.github/workflows/release.yml` | on a `v*` tag: builds six targets, archives, `checksums.txt`, a GitHub Release |
+| `.github/workflows/audit.yml` | `just audit` on a pull request that changes `go.mod`, `go.sum` or `osv-scanner.toml`, weekly and on dispatch |
 | `.github/workflows/sshboard-ci.yml` | `validate` (PR metadata) and `gate` (`just gate`) |
 | `.github/workflows/sshboard-pm.yml` | the issue and board sync of Governor |
 | `pipeline.yaml` | the Governor dispatcher's config for this repository |
@@ -36,6 +37,7 @@ recorded in this repository.
 |---|---|
 | `just check` | `go vet ./...`; fails when `gofmt -l .` lists a file |
 | `just test` | `go test ./...` |
+| `just audit` | OSV-Scanner over the dependencies `go.mod` names, with `osv-scanner.toml`; needs the network, so it is outside `gate`. It runs osv-scanner from `PATH` at version 2.7.1 and otherwise downloads that release, checks its SHA-256 and caches it under `.data/cache/tools/` |
 | `just build` | `go build` with `CGO_ENABLED=0` for linux, darwin and windows on amd64 and arm64, into a temporary directory |
 | `just gate` | `check`, `test`, `build`; the deterministic gate CI runs |
 | `just fix` | `gofmt -w .` |
@@ -44,7 +46,8 @@ recorded in this repository.
 `up`, `down` and `logs` are not applicable (`checks.recipes.not_applicable` of `pipeline.yaml`):
 there is no local stack. `just` and Go are required.
 
-The gate does not scan for secrets, and there is no `audit` recipe (sshboard#2).
+The gate does not scan for secrets, and it runs no dependency audit: `just audit` queries the advisory
+databases over the network and is its own workflow (`.github/workflows/audit.yml`).
 
 ## CI
 
