@@ -1,0 +1,8 @@
+# OSV-Scanner configuration, read by `just audit` (`--config osv-scanner.toml`).
+# An advisory that stays accepted is an entry of this form, with a reason and an `ignoreUntil` at most
+# 90 days ahead of the day it was added or renewed:
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-03-09
+# reason = "No released fix; the vulnerable function is not reached by sshboard"

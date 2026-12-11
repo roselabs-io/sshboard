@@ -12,4 +12,4 @@ Bug reports are welcome as issues. They are read; a fix is not promised.
 |---|---|
 | `go vet ./...` | static checks |
 | `go test ./...` | the tests |
-| `just audit` | `govulncheck ./...`; requires `go install golang.org/x/vuln/cmd/govulncheck@latest` |
+| `just audit` | OSV-Scanner over the dependencies `go.mod` names, with the dispositions of `osv-scanner.toml`; runs `osv-scanner` from `PATH` at version 2.7.1 and otherwise downloads that release, checks its SHA-256 and caches it under `.data/cache/tools/` |
