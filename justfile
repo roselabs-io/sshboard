@@ -38,6 +38,10 @@ gate:
     go vet ./...
     go test ./...
 
+# Write `static/tokens.css` from the family token package installed at PACKAGE (its directory, holding `package.json`) and `tools/tokens/overrides.json`.
+tokens PACKAGE:
+    go run ./tools/tokens "{{PACKAGE}}"
+
 # Apply the formatter.
 fix:
     gofmt -w .
