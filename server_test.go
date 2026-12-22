@@ -179,6 +179,28 @@ func TestMetrics(t *testing.T) {
 	})
 }
 
+// TestStylesheets checks that the page links the tokens before app.css, which reads them, and that every
+// linked stylesheet is served.
+func TestStylesheets(t *testing.T) {
+	tmpl := template.Must(template.ParseFS(templatesFS, "templates/*.html.tmpl"))
+	srv := httptest.NewServer((&app{tmpl: tmpl, token: "tok", caDir: t.TempDir()}).handler())
+	defer srv.Close()
+	_, page := request(t, srv, http.MethodGet, "/t/tok/")
+
+	var links []string
+	for _, part := range strings.Split(page, `<link rel="stylesheet" href="`)[1:] {
+		links = append(links, part[:strings.Index(part, `"`)])
+	}
+	if want := []string{"/static/pico.min.css", "/static/tokens.css", "/static/app.css"}; !slices.Equal(links, want) {
+		t.Fatalf("stylesheets = %v, want %v", links, want)
+	}
+	for _, link := range links {
+		if resp, _ := request(t, srv, http.MethodGet, link); resp.StatusCode != http.StatusOK {
+			t.Errorf("GET %s: status = %d, want 200", link, resp.StatusCode)
+		}
+	}
+}
+
 func TestIsLocalhost(t *testing.T) {
 	cases := []struct {
 		addr string

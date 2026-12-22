@@ -10,6 +10,7 @@ Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The `--bind` default is `localhost:7890` (was the IPv4 loopback address); `localhost` resolves to the loopback address. A bind to `localhost` or any loopback IP address prints no warning.
 - The vendored `htmx.min.js` stores its per-element data under the property `htmx-idata`.
+- Colours and fonts come from `static/tokens.css`, with a light and a dark value for each colour; `app.css` maps Pico's colour and font variables onto them. The accent is rose instead of Pico's blue, and the status badges use the shared green, amber and red tints.
 
 ### Added — Health and metrics
 
