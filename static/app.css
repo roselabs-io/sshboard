@@ -1,4 +1,83 @@
-/* sshboard custom layout overrides on top of Pico. */
+/* sshboard custom layout overrides on top of Pico. Colours and fonts come from tokens.css. */
+
+/* Pico's colour and font variables mapped onto the tokens. `:root[data-theme]` is as specific as Pico's
+   `:root:not([data-theme=dark])` and loads after it; the tokens carry the theme. */
+:root[data-theme] {
+    --pico-font-family-sans-serif: var(--font-body);
+    --pico-font-family-monospace: var(--font-mono);
+
+    --pico-background-color: var(--color-background);
+    --pico-color: var(--color-text);
+    --pico-text-selection-color: var(--color-rose);
+    --pico-muted-color: var(--color-muted);
+    --pico-muted-border-color: var(--color-border);
+
+    --pico-primary: var(--color-accent-text);
+    --pico-primary-background: var(--color-accent);
+    --pico-primary-underline: color-mix(in srgb, var(--color-accent-text) 50%, transparent);
+    --pico-primary-hover: var(--color-accent);
+    --pico-primary-hover-background: var(--color-accent-text);
+    --pico-primary-focus: color-mix(in srgb, var(--color-accent) 37.5%, transparent);
+    --pico-primary-inverse: var(--color-on-accent);
+
+    --pico-secondary: var(--color-muted);
+    --pico-secondary-background: var(--color-muted);
+    --pico-secondary-underline: color-mix(in srgb, var(--color-muted) 50%, transparent);
+    --pico-secondary-hover: var(--color-text);
+    --pico-secondary-hover-background: var(--color-text);
+    --pico-secondary-focus: color-mix(in srgb, var(--color-muted) 25%, transparent);
+    --pico-secondary-inverse: var(--color-background);
+
+    --pico-contrast: var(--color-text);
+    --pico-contrast-background: var(--color-text);
+    --pico-contrast-underline: color-mix(in srgb, var(--color-text) 50%, transparent);
+    --pico-contrast-hover: var(--color-text);
+    --pico-contrast-hover-background: var(--color-text);
+    --pico-contrast-focus: color-mix(in srgb, var(--color-text) 25%, transparent);
+    --pico-contrast-inverse: var(--color-background);
+
+    --pico-h1-color: var(--color-text);
+    --pico-h2-color: var(--color-text);
+    --pico-h3-color: var(--color-text);
+    --pico-h4-color: var(--color-text);
+    --pico-h5-color: var(--color-text);
+    --pico-h6-color: var(--color-text);
+    --pico-mark-background-color: var(--color-amber-tint);
+    --pico-mark-color: var(--color-text);
+    --pico-ins-color: var(--color-live);
+    --pico-del-color: var(--color-bad);
+
+    --pico-table-row-stripped-background-color: var(--color-panel);
+    --pico-code-background-color: var(--color-chip);
+    --pico-code-color: var(--color-text);
+
+    --pico-form-element-background-color: var(--color-raised);
+    --pico-form-element-selected-background-color: var(--color-hover);
+    --pico-form-element-border-color: var(--color-border);
+    --pico-form-element-color: var(--color-text);
+    --pico-form-element-placeholder-color: var(--color-muted);
+    --pico-form-element-active-background-color: var(--color-raised);
+    --pico-form-element-invalid-border-color: var(--color-bad);
+    --pico-form-element-invalid-active-border-color: var(--color-bad);
+    --pico-form-element-valid-border-color: var(--color-live);
+    --pico-form-element-valid-active-border-color: var(--color-live);
+    --pico-switch-background-color: var(--color-track);
+    --pico-switch-color: var(--color-raised);
+    --pico-range-border-color: var(--color-track);
+    --pico-range-active-border-color: var(--color-border);
+
+    --pico-card-background-color: var(--color-raised);
+    --pico-card-border-color: var(--color-border);
+    --pico-card-sectioning-background-color: var(--color-panel);
+    --pico-dropdown-background-color: var(--color-raised);
+    --pico-dropdown-border-color: var(--color-border);
+    --pico-dropdown-hover-background-color: var(--color-hover);
+    --pico-progress-background-color: var(--color-track);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+}
 
 .muted {
     color: var(--pico-muted-color);
@@ -24,8 +103,8 @@ article header strong {
 }
 
 article.error {
-    border-color: var(--pico-color-red-500, #c62828);
-    background-color: var(--pico-color-red-50, #fff1f1);
+    border-color: var(--color-bad);
+    background-color: var(--color-rose);
 }
 
 .grid {
@@ -71,20 +150,12 @@ table code {
 }
 
 .status-active,
-.status-up        { background: #d4f4dd; color: #1a5d2e; }
-.status-expiring  { background: #fff3cd; color: #6e4d00; }
+.status-up        { background: var(--color-live-tint); color: var(--color-live); }
+.status-expiring  { background: var(--color-amber-tint); color: var(--color-amber); }
 .status-expired,
-.status-down      { background: #f8d7da; color: #842029; }
-.status-revoked   { background: #e2e3e5; color: #41464b; text-decoration: line-through; }
-.status-unknown   { background: #e2e3e5; color: #41464b; }
-
-[data-theme="dark"] .status-active,
-[data-theme="dark"] .status-up        { background: #0e3d1b; color: #79e394; }
-[data-theme="dark"] .status-expiring  { background: #4a3a00; color: #f9d97a; }
-[data-theme="dark"] .status-expired,
-[data-theme="dark"] .status-down      { background: #4a1d22; color: #f48a91; }
-[data-theme="dark"] .status-revoked,
-[data-theme="dark"] .status-unknown   { background: #2a2c2f; color: #9c9ea0; }
+.status-down      { background: var(--color-rose); color: var(--color-bad); }
+.status-revoked   { background: var(--color-chip); color: var(--color-muted); text-decoration: line-through; }
+.status-unknown   { background: var(--color-chip); color: var(--color-muted); }
 
 /* --- Compact buttons inside table rows --- */
 
